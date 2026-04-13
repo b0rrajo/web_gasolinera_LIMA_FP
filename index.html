@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD - GASOLINERAS S.A.</title>
+    <link rel="stylesheet" href="CSS & JS/styles.css">
+</head>
+<body>
+    <header>
+        <h1>DASHBOARD - GASOLINERAS S.A.</h1>
+        <nav class="menu">
+            <a href="#" class="menu-link active" data-menu="estado">Estado de Depositos</a>
+            <a href="#" class="menu-link" data-menu="repostar">Repostar</a>
+            <a href="#" class="menu-link" data-menu="config">Opciones</a>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+        <section id="estado" class="section active">
+            <h3>Estado de Depósitos</h3>
+            <p>Capacidad Total: <strong>50.000 L</strong></p>
+            <p>Litros Actuales: <strong id="currentLiters">50.000 L</strong></p>
+            <p>Litros Disponibles: <strong id="availableLiters">45.000 L</strong></p>
+            <p>Porcentaje: <strong id="percentageLiters">100%</strong></p>
+        </section>
+
+        <section id="repostar" class="section">
+            <h3>Repostar Vehículo</h3>
+            <p>Precio del combustible: <strong>1,24 €/L</strong></p>
+            <label for="amountInput">Importe a pagar (€):</label>
+            <input type="number" id="amountInput" placeholder="Ej: 50" min="0" step="0.01">
+            <button id="refuelBtn">Repostar</button>
+            <div id="refuelMessage"></div>
+        </section>
+
+        <section id="config" class="section">
+            <h3>Opciones</h3>
+            <button id="closeBtn" class="btn-close" style="margin-bottom: 10px;">Cierre de jornada</button>
+            <button id="resetBtn" class="btn-reset">Reiniciar Día</button>
+        </section>
+    </div>
+
+    <div id="modalResumen" class="modal">
+        <div class="modal-content">
+            <h2>RESUMEN FINAL DEL DÍA</h2>
+            <div class="modal-body">
+                <p>Vehículos repostados: <strong id="modalVehiclesCount">0</strong></p>
+                <p>Importe total: <strong id="modalTotalAmount">0,00 €</strong></p>
+                <p>Importe promedio: <strong id="modalAverageAmount">0,00 €</strong></p>
+                <p>Litros vendidos: <strong id="modalLitersSold">0 L</strong></p>
+                <p>Litros restantes: <strong id="modalRemainingLiters">0 L</strong></p>
+                <p>Porcentaje de depósito: <strong id="modalPercentageDeposit">0%</strong></p>
+                <p>Porcentaje sobre mínimo: <strong id="modalPercentageAboveMin">0%</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCloseBtn" class="btn-modal">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="CSS & JS/script.js"></script>
+</body>
+</html>
